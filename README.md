@@ -1,6 +1,6 @@
 # Invoke
 
-**Execution reliability infrastructure for AI agents** — governed, exactly-once tool calls with budgets, approvals, and cryptographically signed receipts.
+**Execution reliability infrastructure for AI agents** — governed tool calls with budgets, approvals, and receipts you can query. A retry never repeats the action.
 
 > **Invoke** = the platform you deploy to. **Foundry** = the thing you build with.
 
@@ -14,10 +14,11 @@ claude plugin install invoke@invoke
 Open Claude Code in the project you want governed and say **"integrate Invoke"**.
 The plugin registers the Foundry MCP gateway (zero preinstall, runs via `npx`) and
 two skills that teach the agent to route consequential actions through the governed
-ledger — receipts, budgets, approvals, exactly-once. Prove any run afterwards:
+ledger — receipts, budgets, approvals, retries that don't repeat the action. Check any
+run afterwards:
 
 ```bash
-npx -y @invokehq/foundry receipts --verify   # tamper-evident hash chain
+npx -y @invokehq/foundry receipts --verify   # recompute the receipt chain
 ```
 
 Details: [`claude-plugin/`](./claude-plugin).
@@ -26,7 +27,7 @@ Details: [`claude-plugin/`](./claude-plugin).
 
 | Package | Command | What it is |
 |---|---|---|
-| [`foundry/`](./foundry) — `@invokehq/foundry` | `foundry` | Forge agents locally with a governed workspace (exactly-once, hash-chained signed receipts, **no account needed**). `foundry login` + `foundry push` graduate the workspace to Invoke. |
+| [`foundry/`](./foundry) — `@invokehq/foundry` | `foundry` | Forge agents locally with a governed workspace (a retry never repeats the action, receipts you can query, **no account needed**). `foundry login` + `foundry push` graduate the workspace to Invoke. |
 | [`claude-plugin/`](./claude-plugin) | `claude plugin install invoke@invoke` | Claude Code plugin: the Foundry MCP gateway + governance skills in one install. |
 
 ```bash

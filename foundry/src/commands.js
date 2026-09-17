@@ -1520,7 +1520,7 @@ async function approvalsCmd(args) {
 
   console.log(`${b("foundry approvals")} — human-in-the-loop.\n`);
   console.log("  approvals list              what's waiting on you");
-  console.log("  approvals approve <id>      run the effect + record a signed receipt");
+  console.log("  approvals approve <id>      run the effect + record its receipt");
   console.log("  approvals deny <id>         refuse it (a signed refusal is logged)");
   console.log(dim("\n  Gate a tool with:  foundry policy approve \"<pattern>\"   ·   agents hit it through foundry serve."));
   return 0;

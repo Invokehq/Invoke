@@ -1,6 +1,6 @@
 # @invokehq/foundry
 
-**Forge AI agents locally with a governed workspace — exactly-once, receipted, no account needed.**
+**Forge AI agents locally with a governed workspace — safe retries, receipted, no account needed.**
 Deploy to [Invoke](https://invokehq.run) when you're ready.
 
 > **Invoke** = the platform you deploy to. **Foundry** = the thing you build with.
@@ -17,7 +17,7 @@ $ claude
 › integrate Invoke
 
   ✓ Governed workspace ready — myapp
-  ✓ Tool + model calls route through the Invoke ledger — identity, exactly-once, receipts
+  ✓ Tool + model calls route through the Invoke ledger — identity, safe retries, receipts
   ✓ Budget set — $5.00 cap
   ✓ Starter policy — destructive tools require approval
   → Governed in ~5 min · foundry receipts --verify
@@ -29,7 +29,7 @@ leave the editor. `foundry connect` wires it in; **"integrate Invoke" is the 5-m
 Or piece by piece:
 ```bash
 foundry init            # forge a local governed workspace (no account)
-foundry run             # run an agent, governed — exactly-once + a signed receipt
+foundry run             # run an agent, governed — no repeat on retry + a receipt
 foundry trace --follow  # watch executions stream in live as your agent acts
 foundry receipts        # see what happened; --verify proves the ledger
 foundry login           # sign in (approve a code in the browser) — this machine gets its own agent key
@@ -40,10 +40,11 @@ foundry login           # sign in (approve a code in the browser) — this machi
 Every governed call in Foundry goes through a **local effect ledger** — the same model
 as Invoke's cloud, on your disk:
 
-- **Exactly-once.** Re-run an identical call (same agent + tool + params + idempotency key)
-  and it's **reconciled to the existing receipt**, not executed twice. Blind retries are safe.
-- **Receipted.** Every commit mints a hash-chained, HMAC-signed receipt. `foundry receipts
-  --verify` recomputes the chain and signatures — tamper-evident.
+- **A retry never repeats the action.** Re-run an identical call (same agent + tool + params
+  + idempotency key) and it's **reconciled to the existing receipt**, not executed twice.
+  Blind retries are safe.
+- **Receipted.** Every commit writes a receipt you can query with `foundry receipts`, and
+  `--verify` recomputes the chain and signatures.
 - **Local-first.** `init`, `run` and `receipts` need no login, no server, no signup. `foundry serve`
   — the gateway your coding agent runs through — asks you to sign in once, so its work lands in your
   Invoke workspace under a key that can't approve its own actions (`--local` keeps it offline).
@@ -123,10 +124,10 @@ claude mcp add foundry -- foundry serve      # Claude Code
 # first run: your agent relays a sign-in link + code — approve it in the browser
 # then, after your agent works:
 foundry receipts            # everything it did, receipted
-foundry receipts --verify   # prove the ledger
+foundry receipts --verify   # check the ledger
 ```
 
-Exactly-once is the one part the agent *does* opt into, per call. Every governed tool advertises
+Deduping a retry is the one part the agent *does* opt into, per call. Every governed tool advertises
 two extra params, so an agent reading `tools/list` can find them:
 
 | Param | What it does |
@@ -243,7 +244,7 @@ foundry push           # graduate + backfill history, then stream live
 
 - **Local-first stays fast.** Execution happens on your machine; mirroring is best-effort and never
   blocks the agent or fails a run. Offline? Everything still works; it's all in your on-disk ledger.
-- **Exactly-once, end to end.** The local `effect_id` is the cloud idempotency key, so a re-`push`
+- **No repeats, end to end.** The local `effect_id` is the cloud idempotency key, so a re-`push`
   (or a blind retry) reconciles to the existing cloud receipt instead of duplicating.
 - **Privacy-preserving.** Foundry mirrors the *hash + metadata* (agent, action, cost, receipt) —
   never your raw params. The payload stays in your local ledger.
@@ -261,7 +262,7 @@ foundry receipts --verify                       # Ledger valid — 1 receipt(s),
 
 Foundry governs every side effect an agent produces — not just tools. A **tool call**, an
 **LLM call**, an **MCP request**: each is an `Execution` with a `type`, and each gets the
-same treatment — identity, dedup/exactly-once, cost, a signed receipt, and a line in `trace`.
+same treatment — identity, dedup on retry, cost, a receipt, and a line in `trace`.
 
 ### Wire it into your coding agent — any of them
 

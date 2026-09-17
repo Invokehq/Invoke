@@ -15,8 +15,8 @@ description: >-
 
 This project routes consequential actions through Foundry, Invoke's governed
 gateway. Every call that passes through it becomes an **Execution**:
-identity-stamped, receipted on a tamper-evident ledger, budget-capped, and
-exactly-once when keyed. The rules below are the difference between a governed
+identity-stamped, receipted on a queryable ledger, budget-capped, and — when
+keyed — retried without repeating the action. The rules below are the difference between a governed
 run and an ungoverned one — follow them whenever the `foundry` MCP tools are
 available.
 
@@ -67,8 +67,8 @@ agents double-charge, double-send, and double-delete.
 
 - **`⏸ queued for human approval`** — the call is parked, not failed. Tell the
   user exactly what is pending and under which rule. After a human approves,
-  call again with the **same arguments**: exactly-once semantics return the
-  result without running it twice.
+  call again with the **same arguments**: the original receipt comes back
+  instead of a second execution.
 - **`denied by policy rule …`** — a signed refusal. Do not route around it
   (no falling back to Bash/curl for the same effect). Surface the rule; changing
   policy is `foundry policy` and a human decision.
@@ -88,7 +88,7 @@ agents double-charge, double-send, and double-delete.
 After a governed run, verify out loud:
 
 ```
-foundry receipts --verify   # tamper-evident hash chain over every Execution
+foundry receipts --verify   # recompute the receipt chain over every Execution
 foundry trace               # the run, execution by execution
 ```
 

@@ -31,7 +31,7 @@ function runSetup(dir, project, args = {}) {
   const conns = Object.keys(store.readConnectors(dir) || {});
   steps.unshift(
     `Governed workspace ready — ${project.name}`,
-    `Tool calls route through the Invoke ledger — identity, exactly-once, signed receipts` +
+    `Tool calls route through the Invoke ledger — identity, safe retries, receipts you can query` +
       (conns.length ? ` (${conns.length} connector: ${conns.join(", ")})` : "")
   );
 
@@ -41,7 +41,7 @@ function runSetup(dir, project, args = {}) {
   };
   const commands = [
     ["foundry model serve", "start the governed model proxy (localhost:4000)"],
-    ["foundry receipts --verify", "prove every call — tamper-evident hash-chain"],
+    ["foundry receipts --verify", "check every call — recompute the receipt chain"],
     ["foundry trace --follow", "watch executions stream live as your agent works"],
   ];
 

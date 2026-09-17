@@ -26,8 +26,8 @@ const VERSION = require("../package.json").version;
 // makes "integrate Invoke" work: the agent learns it should call `setup` first.
 const INSTRUCTIONS =
   "This project is governed by Invoke via Foundry. Every tool call routed through these " +
-  "tools is recorded as a receipted Execution (identity, cost, tamper-evident ledger). " +
-  "Exactly-once is per-call: pass `_idempotency_key` — a stable key for the logical " +
+  "tools is recorded as a receipted Execution (identity, cost, a ledger you can query). " +
+  "Deduping a retry is per-call: pass `_idempotency_key` — a stable key for the logical " +
   "operation — on anything that mutates state, and a retry reconciles to the first receipt " +
   "instead of duplicating the effect. Without it, a repeat re-executes. Pass `_agent_id` to " +
   "attribute the call to a named agent. " +
@@ -175,7 +175,7 @@ async function serve(dir, opts = {}) {
   if (auth.signedIn()) relink();
 
   log(`serving ${tools.length} governed tool(s) from ${Object.keys(conns).length} connector(s) — "${project.name}".`);
-  log(`every call is an Execution: receipted + exactly-once. see them with \`foundry receipts\`.`);
+  log(`every call is an Execution: receipted, and a keyed retry never repeats it. see them with \`foundry receipts\`.`);
   if (link) log(`graduated → mirroring every call to Invoke workspace ${link.wsId} (live on the dashboard).`);
   if (!requireSignIn) log(`--local: running without an Invoke sign-in.`);
 

@@ -1,7 +1,7 @@
 {
   "name": "invoke",
   "version": "0.2.0",
-  "description": "Governed agent execution — every consequential tool call becomes a receipted, exactly-once, budget-capped Execution on the Invoke ledger. Bundles the Foundry MCP gateway + the routing discipline that keeps agents inside it.",
+  "description": "Governed agent execution — every consequential tool call becomes a receipted, budget-capped Execution on the Invoke ledger, safe to retry and queryable afterwards. Bundles the Foundry MCP gateway + the routing discipline that keeps agents inside it.",
   "author": {
     "name": "Invoke",
     "url": "https://invokehq.run"

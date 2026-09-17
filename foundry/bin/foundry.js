@@ -57,7 +57,7 @@ ${bold("START HERE")}
 
 ${bold("BUILD")}
   init [name]              Forge a local governed workspace (on-disk ledger)
-  run [tool] [json]        Run an agent/tool against the active workspace — exactly-once
+  run [tool] [json]        Run an agent/tool against the active workspace — a keyed rerun is deduped
                             --key K    idempotency key (rerun -> duplicate blocked)
                             --agent A  attribute to an agent    --json
   receipts [--verify]      List receipts (active workspace), or verify the chain

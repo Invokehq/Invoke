@@ -8,7 +8,7 @@
     {
       "name": "invoke",
       "source": "./claude-plugin",
-      "description": "Governed agent execution — receipts, budgets, approvals, exactly-once. Bundles the Foundry MCP gateway and the routing discipline that keeps agents inside it."
+      "description": "Governed agent execution — receipts, budgets, approvals, safe retries. Bundles the Foundry MCP gateway and the routing discipline that keeps agents inside it."
     }
   ]
 }

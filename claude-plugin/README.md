@@ -47,7 +47,7 @@ npx -y @invokehq/foundry receipts --verify
 
 | Layer | Where it lives | Job |
 |---|---|---|
-| API (`api.invokehq.run`) | backend | guarantees: ledger, budgets, approvals, exactly-once |
+| API (`api.invokehq.run`) | backend | guarantees: ledger, budgets, approvals, retries that don't repeat the action |
 | MCP (`foundry serve`, workspace `/mcp`) | `foundry/` in this repo | interception — the effect physically passes through us |
 | Skill (this plugin) | Claude Code | discovery + discipline — when to route, how to retry, what a pause means |
 
